@@ -1,0 +1,214 @@
+/* Colores: cámbialos aquí y se actualizan en toda la página */
+:root {
+  --frambuesa: #a3154f;
+  --ciruela: #35071f;
+  --rubor: #ffdfe6;
+  --rosa: #ff9db5;
+  --borla: #ffbe2e;
+  --titulo: "Yeseva One", Georgia, serif;
+  --texto: "Figtree", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--texto);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ciruela);
+  background: var(--rubor);
+  overflow-x: hidden;
+}
+
+[hidden] { display: none !important; }
+
+#confeti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+:focus-visible { outline: 3px solid var(--borla); outline-offset: 4px; border-radius: 8px; }
+
+/* ---------- Portada ---------- */
+.portada {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--frambuesa);
+  color: #fff;
+}
+
+.para { font-size: 1.2rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+
+.birrete {
+  width: min(84vw, 25rem, 52vh);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform: rotate(-5deg);
+  transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+.birrete:hover { transform: rotate(-2deg); }
+.birrete:active { transform: rotate(-2deg) scale(.97); }
+.birrete svg { display: block; width: 100%; overflow: visible; }
+
+.gorro { fill: #24031a; }
+.tabla { fill: #4d0d30; }
+.canto { fill: #1b0212; }
+.cordon { fill: none; stroke: var(--borla); stroke-width: 5; stroke-linecap: round; }
+.flecos { fill: var(--borla); }
+.hilos { fill: none; stroke: #d98a00; stroke-width: 2; stroke-linecap: round; }
+.nudo { fill: #ffd978; }
+
+/* La borla pasa de derecha a izquierda, como en la ceremonia */
+.borla {
+  transform-origin: 200px 98px;
+  transition: transform 1s cubic-bezier(.6, 0, .25, 1);
+}
+.graduada .borla { transform: scaleX(-1); }
+
+.colgante {
+  transform-origin: 326px 119px;
+  animation: mecer 2.6s ease-in-out infinite alternate;
+}
+.graduada .colgante { animation: frenar 2.6s ease-out both; }
+
+@keyframes mecer { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes frenar {
+  0%   { transform: rotate(0); }
+  20%  { transform: rotate(32deg); }
+  42%  { transform: rotate(-24deg); }
+  60%  { transform: rotate(14deg); }
+  76%  { transform: rotate(-7deg); }
+  90%  { transform: rotate(3deg); }
+  100% { transform: rotate(0); }
+}
+
+h1 {
+  font: 400 clamp(3.4rem, 15vw, 8.5rem)/1 var(--titulo);
+  margin-top: 1.25rem;
+}
+.logro { font-size: clamp(1.25rem, 4.5vw, 1.75rem); line-height: 1.3; margin-top: 1rem; }
+.pista { margin-top: 2rem; color: var(--rubor); }
+
+/* ---------- Mensaje ---------- */
+.mensaje {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 12vw, 8rem) 1.25rem;
+}
+.intro, .cierre { max-width: 34rem; font-size: clamp(1.15rem, 3vw, 1.35rem); }
+
+.titulos { list-style: none; padding: 0; margin: 2.25rem 0; }
+.titulos li {
+  font: 400 clamp(2.1rem, 8vw, 4.4rem)/1.1 var(--titulo);
+  color: var(--frambuesa);
+  text-wrap: balance;
+}
+.titulos li + li { margin-top: 1.5rem; }
+.cierre { margin-left: auto; }
+
+/* ---------- Fecha, hora y lugar ---------- */
+.detalles {
+  background: var(--rosa);
+  padding: clamp(4rem, 9vw, 7rem) 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 26rem);
+  justify-content: center;
+  gap: 3rem;
+}
+.fecha { font-family: var(--titulo); text-align: center; }
+.fecha span { display: block; }
+.dia, .mes { font-size: clamp(1.8rem, 7vw, 2.6rem); line-height: 1.2; }
+.numero { font-size: clamp(11rem, 52vw, 19rem); line-height: .95; color: var(--frambuesa); }
+
+dl { display: grid; gap: 1.25rem; }
+dt { font-weight: 600; }
+dd { margin: 0; font: 400 clamp(1.7rem, 6vw, 2.2rem)/1.2 var(--titulo); }
+
+.cuenta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 2.25rem;
+  padding: 1.1rem .5rem;
+  border-radius: 1rem;
+  background: var(--ciruela);
+  color: #fff;
+  text-align: center;
+}
+.cuenta b { display: block; font: 400 2rem/1.2 var(--titulo); font-variant-numeric: tabular-nums; }
+.cuenta span { font-size: .9rem; }
+.estado { margin-top: 2.25rem; font: 400 1.7rem/1.25 var(--titulo); color: var(--ciruela); }
+
+.acciones { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.boton {
+  display: block;
+  padding: .9rem 1.5rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--frambuesa);
+  color: #fff;
+  font: 600 1.1rem/1.3 var(--texto);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s;
+}
+.boton:hover { background: #7f0d3c; }
+.boton.claro { background: var(--borla); color: var(--ciruela); }
+.boton.claro:hover { background: #ffd062; }
+
+.ubicacion { grid-column: 1 / -1; display: grid; gap: 1rem; }
+.ubicacion iframe {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 50vh, 26rem);
+  border: 0;
+  border-radius: 1rem;
+  background: var(--rubor);
+}
+
+/* ---------- Final ---------- */
+.final {
+  padding: clamp(5rem, 13vw, 8rem) 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  text-align: center;
+  background: var(--frambuesa);
+  color: #fff;
+}
+.final p {
+  max-width: 46rem;
+  font: 400 clamp(1.8rem, 6vw, 3rem)/1.25 var(--titulo);
+  text-wrap: balance;
+}
+
+/* ---------- Aparición al bajar (solo si hay JavaScript) ---------- */
+.js .aparece { opacity: 0; transform: translateY(1.5rem); transition: opacity .8s, transform .8s; }
+.js .aparece.visible { opacity: 1; transform: none; }
+
+@media (min-width: 56rem) {
+  .detalles { grid-template-columns: auto minmax(0, 26rem); align-items: center; gap: 7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .aparece { opacity: 1; transform: none; }
+}

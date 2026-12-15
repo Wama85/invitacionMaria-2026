@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graduación de María Nery</title>
+  <meta name="description" content="Jueves 17 de diciembre, 18:30. Te invitamos a celebrar con nosotros.">
+  <!-- Pide a los buscadores que no muestren esta página -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#a3154f">
+
+  <!-- Texto que aparece al compartir el enlace por WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🎓 Graduación de María Nery">
+  <meta property="og:description" content="Jueves 17 de diciembre, 18:30. Te invitamos a celebrar con nosotros.">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confeti" aria-hidden="true"></canvas>
+
+  <header class="portada" id="portada">
+    <p class="para" id="para" hidden></p>
+
+    <button class="birrete" id="birrete" type="button" aria-label="Mover la borla del birrete y abrir la invitación">
+      <svg viewBox="0 0 400 270" aria-hidden="true">
+        <!-- Gorro -->
+        <path class="gorro" d="M108 118 V186 C108 222 292 222 292 186 V118 Z"/>
+        <!-- Tabla -->
+        <path class="canto" d="M20 98 L200 168 L380 98 V107 L200 177 L20 107 Z"/>
+        <path class="tabla" d="M200 28 L380 98 L200 168 L20 98 Z"/>
+        <!-- Borla -->
+        <g class="borla">
+          <path class="cordon" d="M200 98 Q265 98 326 119"/>
+          <g class="colgante">
+            <path class="cordon" d="M326 119 V186"/>
+            <path class="flecos" d="M317 194 H335 L342 246 Q326 252 310 246 Z"/>
+            <path class="hilos" d="M321 203 L317 245 M326 203 V247 M331 203 L335 245"/>
+            <rect class="nudo" x="315" y="182" width="22" height="15" rx="6"/>
+          </g>
+        </g>
+        <ellipse class="nudo" cx="200" cy="98" rx="11" ry="6"/>
+      </svg>
+    </button>
+
+    <h1>María Nery</h1>
+    <p class="logro">¡Celebramos un gran logro!</p>
+    <p class="pista" id="pista" aria-live="polite">Toca el birrete para mover la borla</p>
+  </header>
+
+  <main>
+    <section class="mensaje" id="mensaje">
+      <p class="intro aparece">Con mucha alegría te invitamos a compartir y celebrar la graduación de nuestra hija María Nery, quien culmina su etapa como</p>
+      <ul class="titulos">
+        <li class="aparece">Bachiller en Humanidades</li>
+        <li class="aparece">Técnico Medio en Belleza Integral</li>
+      </ul>
+      <p class="cierre aparece">Queremos reunirnos con nuestra familia más cercana y brindarle todo nuestro cariño en este momento tan especial.</p>
+    </section>
+
+    <section class="detalles" aria-label="Fecha, hora y lugar">
+      <div class="fecha aparece">
+        <span class="dia">Jueves</span>
+        <span class="numero">17</span>
+        <span class="mes">de diciembre</span>
+      </div>
+
+      <div class="datos">
+        <dl class="aparece">
+          <div><dt>Hora</dt><dd>18:30</dd></div>
+          <div><dt>Lugar</dt><dd>Final Siglo XX, Nro.&nbsp;113</dd></div>
+        </dl>
+
+        <div class="cuenta aparece" id="cuenta" role="timer" hidden>
+          <p><b id="dias">0</b><span>días</span></p>
+          <p><b id="horas">00</b><span>horas</span></p>
+          <p><b id="minutos">00</b><span>minutos</span></p>
+          <p><b id="segundos">00</b><span>segundos</span></p>
+        </div>
+        <p class="estado" id="estado" hidden></p>
+
+        <div class="acciones aparece">
+          <a class="boton" id="calendario" target="_blank" rel="noopener" hidden>Guardar en mi calendario</a>
+          <a class="boton" id="whatsapp" target="_blank" rel="noopener" hidden>Confirmar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="ubicacion aparece" id="ubicacion" hidden>
+        <iframe id="marco" title="Mapa de la ubicación" loading="lazy" allowfullscreen></iframe>
+        <p id="nota"></p>
+        <a class="boton" id="mapa" target="_blank" rel="noopener" hidden>Abrir en Google Maps</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="final">
+    <p class="aparece">¡Será un honor contar con tu presencia para celebrar este éxito en su vida!</p>
+    <button class="boton claro" id="lanzar" type="button">Lanzar confeti</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
